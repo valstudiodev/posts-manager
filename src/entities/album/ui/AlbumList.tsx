@@ -1,6 +1,7 @@
 import { useAppSelector } from "@/app/store/hooks";
 import { selectAlbumError, selectAlbums, selectAlbumStatus } from "@/entities/user/model/userSelector";
 import AlbumCard from "./AlbumCard";
+import Message from "@/shared/Message/Message";
 
 
 function AlbumList(): React.JSX.Element {
@@ -20,15 +21,15 @@ function AlbumList(): React.JSX.Element {
   }
 
   if (albumsStatus === 'idle') {
-    return <div className="text-center">Select a user to see albums.</div>
+    return <Message type="info">Select a user to see albums.</Message>
   }
 
   if (albumsStatus === 'failed') {
-    return <div>{albumError}</div>
+    return <Message type="error">{albumError}</Message>
   }
 
   if (albumsStatus === 'success' && albums.length === 0) {
-    return <div>No albums found.</div>
+    return <Message type="success">No albums found.</Message>
   }
 
   return (

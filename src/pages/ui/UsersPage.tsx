@@ -4,6 +4,7 @@ import { selectSelectedUserId, selectUserError, selectUsers, selectUserStatus } 
 import { fetchUserAlbums, fetchUsers } from "@/entities/user/model/userThunk";
 import UserList from "@/entities/user/ui/UserList";
 import { Container, Section, Wrapper } from "@/shared";
+import Message from "@/shared/Message/Message";
 import { useEffect } from "react";
 
 function UsersPage(): React.JSX.Element {
@@ -35,7 +36,8 @@ function UsersPage(): React.JSX.Element {
     </div>
   }
 
-  if (usersStatus === 'failed') return <div>{usersError}</div>
+  if (usersStatus === 'failed')
+    return <Message type="error">{usersError}</Message>
 
   if (usersStatus === 'success' && users.length === 0) {
     return <div>Users not found.</div>
@@ -44,7 +46,7 @@ function UsersPage(): React.JSX.Element {
   return (
     <Section className="users-section">
       <Container>
-        <h1 className="text-5xl text-center mb-10">Users page</h1>
+        <h1 className="text-5xl text-center mb-10">Users Albums</h1>
         <Wrapper
           className="users-section__wrap
           flex gap-10 flex-wrap">

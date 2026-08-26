@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client';
-import './index.css'
+import './index.css';
+import './shared/styles/index.scss';
 import App from './App';
 import { Provider } from 'react-redux';
 import { store } from './app/store/store';

@@ -1,0 +1,24 @@
+.message {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  padding: 20px;
+  border-radius: 16px;
+
+
+  &--error {
+    background: #fef2f2;
+    color: #dc2626;
+  }
+
+  &--success {
+    background: #ecfdf5;
+    color: #059669;
+  }
+
+  &--info {
+    background: #eff6ff;
+    color: #2563eb;
+  }
+}
